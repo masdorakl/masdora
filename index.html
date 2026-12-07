@@ -67,7 +67,7 @@ tr:last-child td{border-bottom:none}
 .empty{color:var(--muted);font-size:13px;padding:20px;text-align:center}
 footer{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
 @media(max-width:900px){.cards,.two,.three{grid-template-columns:1fr}.reset{margin-left:0}}
-</style>
+.applyBtn{background:var(--gold-d);color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}.applyBtn:hover{opacity:.88}#fromSel,#toSel{font-family:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}</style>
 </head>
 <body>
 <div class="wrap">
@@ -99,9 +99,9 @@ footer{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
   </div>
   <div class="fgroup">
     <span class="lbl">Tarikh</span>
-    <select id="fromSel"></select>
+    <input type="date" id="fromSel">
     <span style="color:var(--muted)">→</span>
-    <select id="toSel"></select>
+    <input type="date" id="toSel"><button class="applyBtn" id="applyBtn">Papar</button>
   </div>
   <div class="fgroup"><span class="lbl">Saluran</span><span id="chanChips"></span></div>
   <div class="fgroup"><span class="lbl">Staf</span><span id="staffChips"></span></div>
@@ -181,10 +181,10 @@ const state={from:DATES[0],to:DATES[DATES.length-1],chans:new Set(CHANS),staff:n
 let charts={};
 
 const fromSel=document.getElementById("fromSel"), toSel=document.getElementById("toSel");
-DATES.forEach(d=>{fromSel.add(new Option(dLabel(d),d)); toSel.add(new Option(dLabel(d),d));});
+var DMIN=DATES[0],DMAX=DATES[DATES.length-1];fromSel.min=DMIN;fromSel.max=DMAX;toSel.min=DMIN;toSel.max=DMAX;function applyDates(){var f=fromSel.value||DMIN,t=toSel.value||DMAX;if(f<DMIN)f=DMIN;if(t>DMAX)t=DMAX;if(t<f){var x=f;f=t;t=x;}fromSel.value=f;toSel.value=t;state.from=f;state.to=t;clearPeriod();render();}
 fromSel.value=state.from; toSel.value=state.to;
-fromSel.onchange=()=>{state.from=fromSel.value; if(state.to<state.from){state.to=state.from;toSel.value=state.to;} render();};
-toSel.onchange=()=>{state.to=toSel.value; if(state.from>state.to){state.from=state.to;fromSel.value=state.from;} render();};
+document.getElementById("applyBtn").onclick=applyDates;
+
 
 function chipRow(el,items,set){
   el.innerHTML="";
