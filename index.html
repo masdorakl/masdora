@@ -67,7 +67,7 @@ tr:last-child td{border-bottom:none}
 .empty{color:var(--muted);font-size:13px;padding:20px;text-align:center}
 footer{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
 @media(max-width:900px){.cards,.two,.three{grid-template-columns:1fr}.reset{margin-left:0}}
-.applyBtn{background:var(--gold-d);color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}.applyBtn:hover{opacity:.88}#fromSel,#toSel{font-family:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}</style>
+.applyBtn{background:var(--gold-d);color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}.applyBtn:hover{opacity:.88}#fromSel,#toSel{font-family:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}#periodRow{align-items:center}#periodRow .chip{padding:5px 10px;font-size:11.5px}#periodRow>*{flex-shrink:0}</style>
 </head>
 <body>
 <div class="wrap">
@@ -83,7 +83,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
 </header>
 
 <div class="filters">
-  <div class="fgroup" id="periodRow" style="flex-basis:100%">
+  <div class="fgroup" id="periodRow" style="flex-basis:100%;flex-wrap:nowrap;overflow-x:auto">
     <span class="lbl">Tempoh</span>
     <span class="chip period on" data-p="all">Semua</span>
     <span class="chip period" data-p="thisyear">Tahun Ini</span>
@@ -96,9 +96,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
     <span class="chip period" data-p="7">7 Hari</span>
     <span class="chip period" data-p="yesterday">Semalam</span>
     <span class="chip period" data-p="today">Hari Ini</span>
-  </div>
-  <div class="fgroup">
-    <span class="lbl">Tarikh</span>
+    <span class="lbl" style="margin-left:8px">Tarikh</span>
     <input type="date" id="fromSel">
     <span style="color:var(--muted)">→</span>
     <input type="date" id="toSel"><button class="applyBtn" id="applyBtn">Papar</button>
